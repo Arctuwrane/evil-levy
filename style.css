@@ -1,0 +1,315 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+:root {
+  --page: #302e2b;
+  --panel: #262421;
+  --text: #f1f1ef;
+  --muted: #aaa8a3;
+  --green: #81b64c;
+  --green-dark: #639441;
+  --light-square: #eeeed2;
+  --dark-square: #769656;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: var(--page);
+  color: var(--text);
+  font-family: Inter, Arial, sans-serif;
+}
+
+.app {
+  width: min(1180px, calc(100% - 40px));
+  margin: 0 auto;
+  padding: 24px 0;
+}
+
+.topbar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 26px;
+}
+
+.brand-mark {
+  width: 42px;
+  height: 42px;
+  display: grid;
+  place-items: center;
+  border-radius: 10px;
+  background: var(--green);
+  color: white;
+  font-size: 29px;
+}
+
+.brand-name {
+  font-weight: 800;
+  letter-spacing: 1.4px;
+  font-size: 18px;
+}
+
+.brand-name span {
+  color: var(--green);
+}
+
+.game-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 680px) minmax(280px, 360px);
+  justify-content: center;
+  align-items: start;
+  gap: 26px;
+}
+
+.board-area {
+  min-width: 0;
+}
+
+.board-heading {
+  color: #d5d4d0;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 1.2px;
+  margin-bottom: 12px;
+}
+
+.chessboard {
+  width: 100%;
+  aspect-ratio: 1;
+  display: grid;
+  grid-template-columns: repeat(8, 1fr);
+  grid-template-rows: repeat(8, 1fr);
+  overflow: hidden;
+  border-radius: 3px;
+  box-shadow: 0 12px 35px #0005;
+  user-select: none;
+}
+
+.square {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
+  min-height: 0;
+}
+
+.square.light {
+  background: var(--light-square);
+}
+
+.square.dark {
+  background: var(--dark-square);
+}
+
+.piece {
+  font-family: "Segoe UI Symbol", "DejaVu Sans", serif;
+  font-size: clamp(25px, 6.2vw, 66px);
+  line-height: 1;
+  display: block;
+}
+
+.piece.white {
+  color: white;
+  text-shadow: 1px 2px 2px #333, -1px -1px 0 #777;
+}
+
+.piece.black {
+  color: #202020;
+  text-shadow: 0 1px 1px #fff8;
+}
+
+.board-footer {
+  display: flex;
+  justify-content: space-between;
+  color: var(--muted);
+  font-size: 12px;
+  padding-top: 12px;
+}
+
+.opponent-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  padding-top: 25px;
+}
+
+.opponent-card {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  padding: 15px;
+  background: var(--panel);
+  border-radius: 10px;
+}
+
+.avatar-frame {
+  width: 86px;
+  height: 86px;
+  flex: 0 0 86px;
+  overflow: hidden;
+  border-radius: 9px;
+  background: #111;
+}
+
+.avatar {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.opponent-label {
+  color: var(--muted);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1px;
+  margin-bottom: 6px;
+}
+
+.opponent-info h1 {
+  margin: 0 0 8px;
+  font-size: 23px;
+}
+
+.status {
+  color: #91c95a;
+  font-size: 12px;
+}
+
+.chat-panel {
+  min-height: 390px;
+  display: flex;
+  flex-direction: column;
+  background: var(--panel);
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.chat-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 17px;
+  border-bottom: 1px solid #ffffff12;
+}
+
+.chat-header h2 {
+  margin: 0;
+  font-size: 16px;
+}
+
+.chat-header p {
+  margin: 5px 0 0;
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.chat-messages {
+  flex: 1;
+  min-height: 235px;
+  max-height: 330px;
+  overflow-y: auto;
+  padding: 16px;
+}
+
+.message {
+  width: fit-content;
+  max-width: 95%;
+  padding: 10px 12px;
+  border-radius: 9px;
+  margin-bottom: 12px;
+  background: #393631;
+}
+
+.user-message {
+  margin-left: auto;
+  background: #405d32;
+}
+
+.message-author {
+  display: block;
+  color: #a8d47b;
+  font-size: 10px;
+  font-weight: 800;
+  margin-bottom: 5px;
+}
+
+.message p {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+
+.chat-form {
+  display: flex;
+  gap: 8px;
+  padding: 12px;
+  border-top: 1px solid #ffffff12;
+}
+
+.chat-form input {
+  width: 100%;
+  min-width: 0;
+  border: 1px solid #514e48;
+  outline: none;
+  border-radius: 7px;
+  padding: 12px;
+  color: var(--text);
+  background: #1d1b19;
+  font: inherit;
+  font-size: 12px;
+}
+
+.chat-form input:focus {
+  border-color: var(--green);
+}
+
+.chat-form button {
+  width: 42px;
+  flex: 0 0 42px;
+  border: 0;
+  border-radius: 7px;
+  color: white;
+  background: var(--green-dark);
+  font-size: 19px;
+  cursor: pointer;
+}
+
+.chat-note {
+  margin: 0;
+  padding: 0 13px 12px;
+  color: #88857f;
+  font-size: 10px;
+}
+
+.page-footer {
+  text-align: center;
+  color: #77746e;
+  font-size: 11px;
+  padding-top: 25px;
+}
+
+@media (max-width: 760px) {
+  .app {
+    width: min(100% - 24px, 560px);
+  }
+
+  .game-layout {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+
+  .opponent-panel {
+    padding-top: 0;
+  }
+
+  .piece {
+    font-size: clamp(27px, 10vw, 58px);
+  }
+}
