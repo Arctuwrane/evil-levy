@@ -295,6 +295,66 @@ body {
   padding-top: 25px;
 }
 
+
+/* Chessboard move highlights */
+
+.square {
+  position: relative;
+  cursor: pointer;
+}
+
+.square.selected {
+  background: #f6f669 !important;
+}
+
+.square.last-move {
+  background-image: linear-gradient(
+    rgba(255, 255, 0, 0.25),
+    rgba(255, 255, 0, 0.25)
+  );
+}
+
+.square.legal-target::after {
+  content: "";
+  position: absolute;
+  width: 27%;
+  height: 27%;
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.22);
+  pointer-events: none;
+}
+
+.square.capture-target::after {
+  content: "";
+  position: absolute;
+  inset: 3px;
+  border: 6px solid rgba(0, 0, 0, 0.22);
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.game-controls {
+  display: flex;
+  gap: 10px;
+  margin-top: 14px;
+}
+
+.game-controls button {
+  background: #45423c;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  padding: 11px 18px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.game-controls button:hover {
+  background: #5a574f;
+}
+
+
 @media (max-width: 760px) {
   .app {
     width: min(100% - 24px, 560px);
