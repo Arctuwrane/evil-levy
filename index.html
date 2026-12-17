@@ -16,11 +16,20 @@
 
     <section class="game-layout">
       <section class="board-area">
-        <div class="board-heading">YOUR GAME</div>
+        <div class="board-heading" id="gameStatus">
+          WHITE TO MOVE
+        </div>
+
         <div class="chessboard" id="chessboard"></div>
+
         <div class="board-footer">
-          <span>White to move</span>
-          <span>♙ Standard position</span>
+          <span id="turnDisplay">White to move</span>
+          <span>♙ Standard chess</span>
+        </div>
+
+        <div class="game-controls">
+          <button id="undoButton">↶ Undo</button>
+          <button id="restartButton">⟳ Restart</button>
         </div>
       </section>
 
@@ -29,6 +38,7 @@
           <div class="avatar-frame">
             <img src="evil-levy.webp" alt="Evil Levy" class="avatar">
           </div>
+
           <div class="opponent-info">
             <div class="opponent-label">YOUR OPPONENT</div>
             <h1>Evil Levy</h1>
@@ -48,7 +58,7 @@
           <div class="chat-messages" id="chatMessages">
             <div class="message opponent-message">
               <span class="message-author">Evil Levy</span>
-              <p>Welcome. I hope you've prepared yourself.</p>
+              <p>I'm just a chill guy who can improve your chess game.</p>
             </div>
           </div>
 
@@ -59,14 +69,16 @@
             <button type="submit">➤</button>
           </form>
 
-          <p class="chat-note">AI replies coming soon.</p>
+          <p class="chat-note">Evil Levy's AI replies coming soon.</p>
         </section>
       </aside>
     </section>
 
-    <footer class="page-footer">A little chess. A lot of Evil.</footer>
+    <footer class="page-footer">
+      I'm just a chill guy who can improve your chess game
+    </footer>
   </main>
 
-  <script src="script.js"></script>
+  <script type="module" src="script.js"></script>
 </body>
 </html>
