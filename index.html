@@ -1,0 +1,72 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Evil Levy Chess</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app">
+    <header class="topbar">
+      <div class="brand-mark">♞</div>
+      <div class="brand-name">EVIL LEVY <span>CHESS</span></div>
+    </header>
+
+    <section class="game-layout">
+      <section class="board-area">
+        <div class="board-heading">YOUR GAME</div>
+        <div class="chessboard" id="chessboard"></div>
+        <div class="board-footer">
+          <span>White to move</span>
+          <span>♙ Standard position</span>
+        </div>
+      </section>
+
+      <aside class="opponent-panel">
+        <section class="opponent-card">
+          <div class="avatar-frame">
+            <img src="evil-levy.webp" alt="Evil Levy" class="avatar">
+          </div>
+          <div class="opponent-info">
+            <div class="opponent-label">YOUR OPPONENT</div>
+            <h1>Evil Levy</h1>
+            <div class="status">● Online</div>
+          </div>
+        </section>
+
+        <section class="chat-panel">
+          <div class="chat-header">
+            <div>
+              <h2>Game chat</h2>
+              <p>Talk to your opponent</p>
+            </div>
+            <span>💬</span>
+          </div>
+
+          <div class="chat-messages" id="chatMessages">
+            <div class="message opponent-message">
+              <span class="message-author">Evil Levy</span>
+              <p>Welcome. I hope you've prepared yourself.</p>
+            </div>
+          </div>
+
+          <form class="chat-form" id="chatForm">
+            <input id="chatInput" type="text"
+              placeholder="Message Evil Levy..."
+              maxlength="240" autocomplete="off">
+            <button type="submit">➤</button>
+          </form>
+
+          <p class="chat-note">AI replies coming soon.</p>
+        </section>
+      </aside>
+    </section>
+
+    <footer class="page-footer">A little chess. A lot of Evil.</footer>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
